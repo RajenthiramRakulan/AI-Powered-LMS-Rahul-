@@ -1,0 +1,19 @@
+{
+  "name": "learnai-lms",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["frontend", "backend"],
+  "scripts": {
+    "dev:frontend": "npm run dev --workspace frontend",
+    "dev:backend": "npm run dev --workspace backend",
+    "build": "npm run build --workspace frontend",
+    "lint": "npm run lint --workspace frontend",
+    "test:backend": "npm test --workspace backend",
+    "check": "npm run test:backend && npm run lint && npm run build",
+    "db:migrate": "npm run db:migrate --workspace backend",
+    "db:seed": "npm run db:seed --workspace backend"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

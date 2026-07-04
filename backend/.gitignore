@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+*.log
+src/uploads/*
+!src/uploads/.gitkeep
+!src/uploads/materials/
+src/uploads/materials/*
+!src/uploads/materials/.gitkeep
+!src/uploads/submissions/
+src/uploads/submissions/*
+!src/uploads/submissions/.gitkeep
+!src/uploads/pdf/
+src/uploads/pdf/*
+!src/uploads/pdf/.gitkeep

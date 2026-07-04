@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #EFF6FF;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563EB;
+  --color-brand-700: #1d4ed8;
+  --color-accent-50: #ecfeff;
+  --color-accent-100: #cffafe;
+  --color-accent-500: #06B6D4;
+  --color-accent-600: #0891b2;
+  --color-ink: #1F2937;
+  --font-sans: "Inter", "Segoe UI", sans-serif;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { color-scheme: light; scroll-behavior: smooth; }
+  body {
+    @apply m-0 min-w-80 bg-slate-50 text-ink antialiased;
+    background-image:
+      radial-gradient(circle at 100% 0%, rgb(219 234 254 / 45%), transparent 28rem),
+      linear-gradient(180deg, #f8fbff 0%, #f8fafc 38rem);
+    background-attachment: fixed;
+  }
+  ::selection { @apply bg-brand-100 text-brand-700; }
+  button, a { @apply transition-all duration-200; }
+  button { @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-60; }
+  input, textarea, select { @apply outline-none; }
+  :focus-visible { @apply outline-none ring-4 ring-brand-100; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply rounded-full border-2 border-solid border-transparent bg-slate-300 bg-clip-padding; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-400 bg-clip-padding; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-200/50; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 font-semibold text-white shadow-sm shadow-brand-200 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-md hover:shadow-brand-200 active:translate-y-0; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 font-semibold text-slate-700 shadow-sm hover:-translate-y-0.5 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700 active:translate-y-0; }
+  .field { @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm transition placeholder:text-slate-400 hover:border-slate-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-100; }
+  .field:disabled { @apply cursor-not-allowed bg-slate-100 text-slate-500; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-slate-700; }
+  input[type="file"].field { @apply cursor-pointer p-1.5 text-slate-500; }
+  input[type="file"].field::file-selector-button { @apply mr-3 cursor-pointer rounded-lg border-0 bg-brand-50 px-3 py-2 font-semibold text-brand-700 transition hover:bg-brand-100; }
+  table { @apply w-full border-separate border-spacing-0; }
+  thead th { @apply whitespace-nowrap font-semibold tracking-wide; }
+  tbody tr { @apply transition-colors hover:bg-brand-50/40; }
+  tbody td { @apply align-middle; }
+}
